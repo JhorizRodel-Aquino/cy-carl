@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* offset for sticky navbar when jumping to anchors */
+  }
+
+  body {
+    @apply font-body text-ink;
+    background-color: #efe6d5;
+    /* Kraft-paper texture: layered warm gradients + subtle fibre noise (pure CSS, no assets). */
+    background-image:
+      radial-gradient(circle at 20% 15%, rgba(128, 128, 0, 0.05), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(107, 39, 55, 0.06), transparent 45%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  ::selection {
+    background: rgba(107, 39, 55, 0.25);
+  }
+}
+
+@layer components {
+  /* A panel of kraft "paper" lifted off the page. */
+  .paper {
+    @apply bg-cream shadow-paper;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  /* Deckled / torn top + bottom edge using an SVG mask. */
+  .torn-edge {
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cpath fill='%23000' d='M0,4 Q5,2 10,4 T20,4 T30,3 T40,5 T50,3 T60,5 T70,3 T80,5 T90,3 T100,4 L100,96 Q95,98 90,96 T80,96 T70,97 T60,95 T50,97 T40,95 T30,97 T20,95 T10,97 T0,96 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' preserveAspectRatio='none' viewBox='0 0 100 100'%3E%3Cpath fill='%23000' d='M0,4 Q5,2 10,4 T20,4 T30,3 T40,5 T50,3 T60,5 T70,3 T80,5 T90,3 T100,4 L100,96 Q95,98 90,96 T80,96 T70,97 T60,95 T50,97 T40,95 T30,97 T20,95 T10,97 T0,96 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  }
+
+  /* Stitched dashed border, like sewn paper. */
+  .stitched {
+    @apply border-2 border-dashed border-sepia/50;
+  }
+
+  /* Washi-tape strip. */
+  .tape {
+    @apply absolute h-7 w-24 bg-olive/25 backdrop-blur-[1px];
+    box-shadow: inset 0 0 0 9999px rgba(255, 255, 255, 0.12);
+  }
+  .tape::before,
+  .tape::after {
+    content: '';
+    @apply absolute top-0 h-full w-3;
+  }
+
+  /* RSVP form text inputs. */
+  .rsvp-input {
+    @apply mt-1 w-full rounded-sm border-2 border-sepia/40 bg-cream/70 px-3 py-2 font-body text-ink
+      placeholder:text-ink/40 focus:border-burgundy focus:outline-none focus:ring-2 focus:ring-olive/30;
+  }
+
+  /* Section heading underline drawn like a marker stroke. */
+  .marker-underline {
+    background-image: linear-gradient(transparent 60%, rgba(128, 128, 0, 0.35) 60%);
+    background-size: 100% 100%;
+  }
+}
+
+@layer utilities {
+  .text-shadow-paper {
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+}
+
+/* Respect users who prefer reduced motion: kill ambient + scripted motion. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
